@@ -4,6 +4,8 @@ plugins {
     id 'checkstyle'
     id 'jacoco'
     id 'org.barfuin.gradle.jacocolog' version '3.1.0'
+    // Applied by the assignment-i/assignment-ii mark.gradle; pulls in jansi.
+    id 'com.adarshr.test-logger' version '4.0.0'
 }
 
 repositories {
