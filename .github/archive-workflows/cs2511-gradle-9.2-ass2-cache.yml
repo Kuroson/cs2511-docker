@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'cs2511-gradle-9.2-ass2-cache/**'
-      - '.github/workflows/cs2511-gradle-9.2-ass2-cache.yml'
+      - 'archive/cs2511-gradle-9.2-ass2-cache/**'
+      - '.github/archive-workflows/cs2511-gradle-9.2-ass2-cache.yml'
   workflow_dispatch:
 
 jobs:
@@ -29,7 +29,7 @@ jobs:
           push: true
           # Self-contained: the cache folder holds both the Dockerfile and the
           # seed Gradle project it warms.
-          context: ./cs2511-gradle-9.2-ass2-cache
+          context: ./archive/cs2511-gradle-9.2-ass2-cache
           tags: |
             cs2511docker/cs2511-gradle-9.2-ass2-cache:latest
             cs2511docker/cs2511-gradle-9.2-ass2-cache:${{ env.SHA_SHORT }}
