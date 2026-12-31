@@ -12,10 +12,10 @@ Currently built:
 
 | Folder | Image | Notes |
 | --- | --- | --- |
-| [`cs2511-gradle-9.2-cache`](./cs2511-gradle-9.2-cache) | `cs2511docker/cs2511-gradle-9.2-cache` | Gradle 9.2 + warmed cache for the `lab0*` repos |
-| [`cs2511-gradle-9.2-ass1-cache`](./cs2511-gradle-9.2-ass1-cache) | `cs2511docker/cs2511-gradle-9.2-ass1-cache` | Gradle 9.2 + assignment-i tests + warmed cache |
-| [`cs2511-gradle-9.2-ass2-cache`](./cs2511-gradle-9.2-ass2-cache) | `cs2511docker/cs2511-gradle-9.2-ass2-cache` | Gradle 9.2 + assignment-ii tests + warmed cache |
-| [`cs2511-automarking`](./cs2511-automarking) | `cs2511docker/cs2511-automarking` | Gradle 9.2 + Node 26.12 + warmed cache |
+| [`cs2511-gradle-9.9.4-cache`](./cs2511-gradle-9.9.4-cache) | `cs2511docker/cs2511-gradle-9.9.4-cache` | Gradle 9.9.4 + warmed cache for the `lab0*`, `revision-exercises` and `sample-exam` repos |
+| [`cs2511-gradle-9.9.4-ass1-cache`](./cs2511-gradle-9.9.4-ass1-cache) | `cs2511docker/cs2511-gradle-9.9.4-ass1-cache` | Gradle 9.9.4 + assignment-i tests + warmed cache |
+| [`cs2511-gradle-9.9.4-ass2-cache`](./cs2511-gradle-9.9.4-ass2-cache) | `cs2511docker/cs2511-gradle-9.9.4-ass2-cache` | Gradle 9.9.4 + assignment-ii tests + warmed cache |
+| [`cs2511-automarking`](./cs2511-automarking) | `cs2511docker/cs2511-automarking` | Gradle 9.9.4 + Node 24.24 + warmed cache |
 | [`cs2511-playwright-1.66.1-24.24.0`](./cs2511-playwright-1.66.1-24.24.0) | `cs2511docker/cs2511-playwright-1.66.1-24.24.0` | Playwright 1.66.1 on Node 24.24.0 (`-trixie-slim` base + DejaVu fonts, matching the monorepo's `Dockerfile.vr`) |
 
 ### Warmed Gradle caches
@@ -37,13 +37,13 @@ actually pulls it down, and push — the workflow rebuilds and republishes.
 To build an image, run (substituting the folder name):
 
 ```bash
-docker build -t cs2511docker/cs2511-gradle-9.2-cache:latest ./cs2511-gradle-9.2-cache
+docker build -t cs2511docker/cs2511-gradle-9.9.4-cache:latest ./cs2511-gradle-9.9.4-cache
 ```
 
 To publish:
 
 ```bash
-docker push cs2511docker/cs2511-gradle-9.2-cache:latest
+docker push cs2511docker/cs2511-gradle-9.9.4-cache:latest
 ```
 
 ## CI

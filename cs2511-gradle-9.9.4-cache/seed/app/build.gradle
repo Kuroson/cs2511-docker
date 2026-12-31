@@ -1,0 +1,103 @@
+plugins {
+    id 'java'
+    id 'checkstyle'
+    id 'jacoco'
+    id 'org.barfuin.gradle.jacocolog' version '4.0.3'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Union of all dependencies across the COMP2511 27T1 lab0* and
+    // revision-exercises repos.
+    implementation 'com.google.code.gson:gson:2.15.0'
+    implementation 'org.json:json:20261213'
+    implementation('org.skyscreamer:jsonassert:1.5.3') {
+        // Ships its own copy of the org.json classes, which clashes with org.json:json.
+        exclude group: 'com.vaadin.external.google', module: 'android-json'
+    }
+    implementation 'org.apache.commons:commons-csv:1.14.1'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/main/java'
+        }
+        resources {
+            srcDir 'src/main/resources'
+        }
+    }
+    test {
+        java {
+            srcDir 'src/test/java'
+        }
+        resources {
+            srcDir 'src/test/resources'
+        }
+    }
+}
+
+processResources {
+    duplicatesStrategy = 'INCLUDE'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+checkstyle {
+    configFile = file("${project.rootDir}/config/checkstyle.xml")
+    toolVersion = '14.5.0'
+}
+
+task lint {
+    description = "Lints the entire codebase, runs both checkstyleMain and checkstyleTest"
+    group = "verification"
+    dependsOn('checkstyleMain', 'checkstyleTest')
+}
+
+jacocoTestReport {
+    reports {
+        xml.required = true
+        csv.required = false
+    }
+    dependsOn test
+}
+
+jacocoTestCoverageVerification {
+    dependsOn jacocoTestReport
+}
+
+task coverage {
+    description = "Generate coverage report and check if above threshold if it exists"
+    group = "verification"
+    dependsOn('jacocoTestCoverageVerification')
+}
+
+task compile {
+    description = "Checks if main code can compile with test code"
+    group = 'verification'
+    dependsOn 'testClasses'
+}
+
+jacocoLogTestCoverage {
+    logAlways = true
+    counters {
+        showClassCoverage = false
+        showMethodCoverage = false
+        showInstructionCoverage = false
+        showComplexityCoverage = false
+    }
+}
