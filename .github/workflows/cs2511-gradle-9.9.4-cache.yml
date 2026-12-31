@@ -1,16 +1,16 @@
-name: cs2511-gradle-9.9-ass1-cache CI
+name: cs2511-gradle-9.9.4-cache CI
 
 on:
   push:
     branches: [main]
     paths:
-      - 'cs2511-gradle-9.9-ass1-cache/**'
-      - '.github/workflows/cs2511-gradle-9.9-ass1-cache.yml'
+      - 'cs2511-gradle-9.9.4-cache/**'
+      - '.github/workflows/cs2511-gradle-9.9.4-cache.yml'
   workflow_dispatch:
 
 jobs:
   build:
-    name: Build and publish cs2511-gradle-9.9-ass1-cache Docker Image
+    name: Build and publish cs2511-gradle-9.9.4-cache Docker Image
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -29,7 +29,7 @@ jobs:
           push: true
           # Self-contained: the cache folder holds both the Dockerfile and the
           # seed Gradle project it warms.
-          context: ./cs2511-gradle-9.9-ass1-cache
+          context: ./cs2511-gradle-9.9.4-cache
           tags: |
-            cs2511docker/cs2511-gradle-9.9-ass1-cache:latest
-            cs2511docker/cs2511-gradle-9.9-ass1-cache:${{ env.SHA_SHORT }}
+            cs2511docker/cs2511-gradle-9.9.4-cache:latest
+            cs2511docker/cs2511-gradle-9.9.4-cache:${{ env.SHA_SHORT }}
